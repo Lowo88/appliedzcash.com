@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="doc-kind" content="tutorial" />
     <title>Find which fields change the txid | Applied Zcash</title>
-    <meta name="description" content="Use the demo in your browser to calculate the digests of a ZIP 244 test transaction, and to see which fields change the txid." />
+    <meta name="description" content="Calculate the digests of a ZIP 244 test transaction in your browser. Then see which fields change the txid." />
     <link rel="canonical" href="https://appliedzcash.com/basics/transaction-ids/tutorial/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Applied Zcash" />
     <meta property="og:title" content="Transaction IDs tutorial: find which fields change the txid" />
-    <meta property="og:description" content="Use the demo in your browser to calculate the digests of a ZIP 244 test transaction, and to see which fields change the txid." />
+    <meta property="og:description" content="Calculate the digests of a ZIP 244 test transaction in your browser. Then see which fields change the txid." />
     <meta property="og:url" content="https://appliedzcash.com/basics/transaction-ids/tutorial/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://appliedzcash.com/images/og/transaction-ids-tutorial.png" />
@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Find which fields change the txid", "description": "Use the demo in your browser to calculate the digests of a ZIP 244 test transaction, and to see which fields change the txid.", "url": "https://appliedzcash.com/basics/transaction-ids/tutorial/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/transaction-ids-tutorial.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Find which fields change the txid", "description": "Calculate the digests of a ZIP 244 test transaction in your browser. Then see which fields change the txid.", "url": "https://appliedzcash.com/basics/transaction-ids/tutorial/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/transaction-ids-tutorial.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Transaction IDs", "item": "https://appliedzcash.com/basics/transaction-ids/"}, {"@type": "ListItem", "position": 3, "name": "Tutorial", "item": "https://appliedzcash.com/basics/transaction-ids/tutorial/"}]}</script>
     <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../../styles/main.css" />
@@ -52,7 +52,7 @@
         In this tutorial, you calculate the digests of a test transaction. Then you change one byte of a field at a
         time, and see which fields change the txid.
       </p>
-      <p>For the reasons that the txid has no signatures and no proofs, read the <a href="../">explanation</a>.</p>
+      <p>The txid is a digest of the effecting data only. For the two digest trees, read the <a href="../">explanation</a>.</p>
 
       <h2 id="requirements">What you need</h2>
       <p>Use a browser with JavaScript. The demo reads no block and makes no transaction. You do not need a wallet or ZEC.</p>
@@ -92,9 +92,9 @@
       <p>Keep the sample transaction.</p>
       <p class="step-result">
         <strong>Result:</strong> The demo shows "The transaction has 1 transparent input, 2 transparent outputs, 1 Sapling
-        spend, 0 Sapling outputs and 1 Orchard action." The txid starts with <code>fa73831e</code>, and the
-        authorizing data digest starts with <code>1fadfacd</code>. These are the values of the fourth ZIP 244 test
-        vector. Explorers show the txid in reverse byte order: it starts with <code>10b67620</code>.
+        spend, 0 Sapling outputs and 1 Orchard action." The txid starts with <code>fa73831e</code>. The authorizing
+        data digest starts with <code>1fadfacd</code>. These are the values of the fourth ZIP 244 test vector.
+        Explorers show the txid in reverse byte order. In that order, it starts with <code>10b67620</code>.
       </p>
 
       <h2 id="lock-time">2. Change the lock time</h2>
@@ -133,8 +133,8 @@
 
       <h2 id="summary">Summary</h2>
       <p>
-        You calculated the two digest trees of a test transaction. A change to the lock time or the anchor changed the
-        txid. A change to a proof changed only the authorizing data digest.
+        You calculated the two digest trees of a test transaction. You changed the lock time and the anchor, and the
+        txid changed. You changed a proof, and only the authorizing data digest changed.
       </p>
       <a class="next-step" href="../how-to/">
         <span class="next-step-label">Next step: How-to</span>
