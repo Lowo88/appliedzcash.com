@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="doc-kind" content="reference" />
     <title>Shop payments reference | Applied Zcash</title>
-    <meta name="description" content="The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop, with the limits of a shop and of the demo." />
+    <meta name="description" content="The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop. The limits of a shop and of the demo." />
     <link rel="canonical" href="https://appliedzcash.com/basics/shop-payment/reference/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Applied Zcash" />
     <meta property="og:title" content="Shop payments reference: confirmations, expiry and limits" />
-    <meta property="og:description" content="The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop, with the limits of a shop and of the demo." />
+    <meta property="og:description" content="The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop. The limits of a shop and of the demo." />
     <meta property="og:url" content="https://appliedzcash.com/basics/shop-payment/reference/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://appliedzcash.com/images/og/shop-payment-reference.png" />
@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shop payments reference", "description": "The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop, with the limits of a shop and of the demo.", "url": "https://appliedzcash.com/basics/shop-payment/reference/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/shop-payment-reference.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shop payments reference", "description": "The recommended confirmations, the expiry delta and the shielded block limits for a Zcash shop. The limits of a shop and of the demo.", "url": "https://appliedzcash.com/basics/shop-payment/reference/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/shop-payment-reference.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Shop payments", "item": "https://appliedzcash.com/basics/shop-payment/"}, {"@type": "ListItem", "position": 3, "name": "Reference", "item": "https://appliedzcash.com/basics/shop-payment/reference/"}]}</script>
     <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../../styles/main.css" />
@@ -49,9 +49,9 @@
 
       <h2 id="confirmations">Confirmations</h2>
       <p>
-        ZIP 315 recommends 10 confirmations for an untrusted note that a shop receives.
-        ZIP 315 recommends 3 confirmations for a trusted note from a transaction that the wallet made.
-        At 25-second blocks, 10 confirmations take about 4 minutes. Three take about 75 seconds.
+        The recommendation of ZIP 315 for an untrusted note that a shop receives is 10 confirmations.
+        For a trusted note from a transaction that the wallet made, the recommendation is 3 confirmations.
+        At 25-second blocks, 10 confirmations are about 4 minutes. Three confirmations are about 75 seconds.
       </p>
 
       <h2 id="expiry">Expiry</h2>
@@ -61,9 +61,11 @@
 
       <h2 id="block-limits">Block limits</h2>
       <p>
-        ZIP 218 also sets the shielded limits, in its constants: <code>OrchardProtocolBlockActionLimit</code> is 330 actions per block,
-        <code>SaplingBlockIOLimit</code> is 300 and <code>GlobalShieldedBudget</code> is 330 actions per block across the pools.
-        An Ironwood transaction draws on that shared budget, so a busy block can make a large transaction wait longer.
+        The shielded limits are constants in ZIP 218.
+        <code>OrchardProtocolBlockActionLimit</code> is 330 actions per block.
+        <code>SaplingBlockIOLimit</code> is 300.
+        <code>GlobalShieldedBudget</code> is 330 actions per block across the pools.
+        The actions of an Ironwood transaction count against that shared budget. Thus, in a busy block, a large transaction can wait longer.
       </p>
 
       <h2 id="limits">Limits</h2>
@@ -72,7 +74,7 @@
         <li>A ZIP 321 link can be edited by a payer. Verify the received address and amount.</li>
         <li>The memo is visible to anyone with the UIVK. Do not put secret customer data in it.</li>
         <li>The offline demo uses a Testnet address with a public seed. Anyone can view or spend funds sent to it. Do not send ZEC.</li>
-        <li>The simulation runs in this page and reads no block. The site adds an optional Connect to Testnet control to the demo header. That control asks a Testnet endpoint for the block height every 30 seconds. The simulation works without it.</li>
+        <li>The simulation in the tutorial runs in the browser and reads no block. The demo header has an optional Connect to Testnet control. That control asks a Testnet endpoint for the block height every 30 seconds. The simulation works without it.</li>
       </ul>
 
       <h2 id="demo-limits">Limits of the demo</h2>
