@@ -107,7 +107,7 @@
         Keep the text "Minutes of the first meeting" in the first <strong>Document</strong> field. Keep the Ironwood pool.
       </p>
       <p class="step-result">
-        <strong>Result:</strong> <strong>Next stamp</strong> shows the values of the stamp. The fields start with
+        <strong>Result:</strong> The demo shows the values of the stamp in <strong>Next stamp</strong>. The fields start with
         <code>127b8057</code>. <code>prev</code> is 64 zeros, because the chain is empty. <code>rseed</code> starts with
         <code>3108a1a9</code>.
       </p>
@@ -115,8 +115,8 @@
       <h2 id="add">2. Add the stamp</h2>
       <p>Select <strong>Add the stamp to the chain</strong>.</p>
       <p class="step-result">
-        <strong>Result:</strong> <strong>Chain</strong> shows the document and the <code>cmx</code> of stamp 1. In
-        <strong>Next stamp</strong>, <code>prev</code> is now that <code>cmx</code>.
+        <strong>Result:</strong> The demo shows the document and the <code>cmx</code> of stamp 1 in
+        <strong>Chain</strong>. In <strong>Next stamp</strong>, <code>prev</code> is now that <code>cmx</code>.
       </p>
 
       <h2 id="add-again">3. Add a second stamp</h2>
@@ -125,8 +125,9 @@
         again.
       </p>
       <p class="step-result">
-        <strong>Result:</strong> <strong>Chain</strong> shows two stamps. The ρ of stamp 2 is the nullifier of stamp
-        1. Thus, stamp 1 can have no other successor.
+        <strong>Result:</strong> The demo shows two stamps in <strong>Chain</strong>. The demo used the nullifier of
+        stamp 1 as the ρ of stamp 2. For the rule on the chain, read
+        <a href="../#chains">Chains</a> in the explanation.
       </p>
 
       <h2 id="verify">4. Verify a stamp</h2>
