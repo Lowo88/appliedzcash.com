@@ -32,7 +32,10 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 /basics/shop-payment/             Shop payments: explanation
 /basics/shop-payment/tutorial/    Follow an order through an offline shop
 /basics/shop-payment/reference/   Confirmations, expiry, block limits and limits
-/basics/payment-links/            Payment links: ZIP 321 URI and QR code
+/basics/payment-links/            Payment links: explanation
+/basics/payment-links/tutorial/   Make a payment link for a shop order
+/basics/payment-links/how-to/     Write a payment link on your server
+/basics/payment-links/reference/  URI format and limits
 /basics/address-per-customer/     Address per customer: explanation
 /basics/address-per-customer/tutorial/  Make an address for each customer of a demo shop
 /basics/address-per-customer/reference/  Diversifier, limits and spec
