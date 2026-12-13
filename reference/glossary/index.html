@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="doc-kind" content="reference" />
     <title>Zcash glossary for app builders | Applied Zcash</title>
-    <meta name="description" content="Short definitions of the Zcash terms on this site: notes, pools, actions, memos, keys, addresses and transaction IDs, with a link to each explanation." />
+    <meta name="description" content="Short definitions of the Zcash terms on this site, from notes and pools to keys, addresses and transaction IDs." />
     <link rel="canonical" href="https://appliedzcash.com/reference/glossary/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Applied Zcash" />
     <meta property="og:title" content="Zcash glossary for app builders" />
-    <meta property="og:description" content="Short definitions of the Zcash terms on this site: notes, pools, actions, memos, keys, addresses and transaction IDs, with a link to each explanation." />
+    <meta property="og:description" content="Short definitions of the Zcash terms on this site, from notes and pools to keys, addresses and transaction IDs." />
     <meta property="og:url" content="https://appliedzcash.com/reference/glossary/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://appliedzcash.com/images/og/glossary.png" />
@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Glossary", "description": "Short definitions of the Zcash terms on this site: notes, pools, actions, memos, keys, addresses and transaction IDs, with a link to each explanation.", "url": "https://appliedzcash.com/reference/glossary/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/glossary.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Glossary", "description": "Short definitions of the Zcash terms on this site, from notes and pools to keys, addresses and transaction IDs.", "url": "https://appliedzcash.com/reference/glossary/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/glossary.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Reference", "item": "https://appliedzcash.com/reference/"}, {"@type": "ListItem", "position": 2, "name": "Glossary", "item": "https://appliedzcash.com/reference/glossary/"}]}</script>
     <link rel="preload" href="../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../styles/main.css" />
@@ -40,7 +40,7 @@
       </nav>
       <p class="kicker">Reference</p>
       <h1>Glossary</h1>
-      <p class="lede">The Zcash terms on this site, in one line or two each. Each term links to the page that explains it.</p>
+      <p class="lede">This page has the Zcash terms of this site, in one line or two each. Each term has a link to the page that explains it.</p>
 
       <dl class="terms">
         <dt id="action">Action</dt>
@@ -52,13 +52,13 @@
         <dt id="cmx"><code>cmx</code></dt>
         <dd>The commitment to a note. It is on the chain. The recipient and the value of the note stay secret. See <a href="../../basics/concepts/#notes">Notes</a>.</dd>
         <dt id="diversifier">Diversifier</dt>
-        <dd>11 bytes that the wallet makes from an index <code>j</code> and the diversifier key. Each diversifier gives a different address of the same key. See <a href="../../basics/address-per-customer/#mechanism">Address per customer</a>.</dd>
+        <dd>11 bytes that the wallet makes from an index <code>j</code> and the diversifier key. Each diversifier is for a different address of the same key. See <a href="../../basics/address-per-customer/#mechanism">Address per customer</a>.</dd>
         <dt id="effecting-data">Effecting data</dt>
         <dd>All the data of a transaction other than the authorizing data. The txid is a digest of the effecting data. See <a href="../../basics/transaction-ids/#txid">Transaction IDs</a>.</dd>
         <dt id="full-viewing-key">Full viewing key (UFVK)</dt>
         <dd>A key that sees the payments in and out of an account and makes its addresses. It cannot spend. On Mainnet, a UFVK starts with <code>uview1</code>. See <a href="../../basics/watch-only-keys/#mechanism">Watch-only keys</a>.</dd>
         <dt id="incoming-viewing-key">Incoming viewing key (UIVK)</dt>
-        <dd>A key that sees the payments in to an account and makes its addresses. It cannot spend. On Mainnet, a UIVK starts with <code>uivk1</code>. See <a href="../../basics/watch-only-keys/#mechanism">Watch-only keys</a>.</dd>
+        <dd>A key that sees the payments to an account and makes its addresses. It cannot spend. On Mainnet, a UIVK starts with <code>uivk1</code>. See <a href="../../basics/watch-only-keys/#mechanism">Watch-only keys</a>.</dd>
         <dt id="ironwood">Ironwood</dt>
         <dd>The newest shielded pool. Its protocol is Orchard. Use it for new apps. See <a href="../../basics/concepts/#pools">Pools</a>.</dd>
         <dt id="memo">Memo</dt>
@@ -68,13 +68,13 @@
         <dt id="nullifier">Nullifier</dt>
         <dd>A value that a wallet publishes when it spends a note. Nodes accept each nullifier one time only. Thus, each note can be spent one time only. See <a href="../../basics/concepts/#notes">Notes</a>.</dd>
         <dt id="orchard">Orchard</dt>
-        <dd>A shielded protocol, and the first pool of that protocol. The Orchard pool accepts no new value. See <a href="../../basics/concepts/#orchard-turnstile">The Orchard pool and the turnstile</a>.</dd>
+        <dd>A shielded protocol, and the first pool of that protocol. Nodes accept no new value in the Orchard pool. See <a href="../../basics/concepts/#orchard-turnstile">The Orchard pool and the turnstile</a>.</dd>
         <dt id="outgoing-viewing-key">Outgoing viewing key (OVK)</dt>
         <dd>A key that decrypts the outputs that an account sent: the recipient, the amount and the memo. A wallet makes it from the full viewing key. See <a href="../../basics/watch-only-keys/#outgoing-viewing-key">Watch-only keys</a>.</dd>
         <dt id="payment-request">Payment request</dt>
         <dd>A URI with the address, the amount and the memo of a payment (ZIP 321). A wallet reads it from a link or a QR code. See <a href="../../basics/payment-links/">Payment links</a>.</dd>
         <dt id="pool">Pool</dt>
-        <dd>A set of notes with one protocol: Ironwood, Orchard, Sapling or transparent. See <a href="../../basics/concepts/#pools">Pools</a>.</dd>
+        <dd>A set of funds with one protocol. The shielded pools (Ironwood, Orchard and Sapling) hold notes. The transparent pool holds public outputs. See <a href="../../basics/concepts/#pools">Pools</a>.</dd>
         <dt id="receiver">Receiver</dt>
         <dd>The part of a unified address for one pool. The wallet of the sender selects the best receiver. See <a href="../../basics/concepts/#addresses">Addresses</a>.</dd>
         <dt id="rseed"><code>rseed</code></dt>
