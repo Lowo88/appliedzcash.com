@@ -46,8 +46,7 @@
       <p class="kicker">Pattern</p>
       <h1>Offline signing</h1>
       <p class="lede">
-        A builder makes a partially created transaction (PCZT). A signer on another device adds the signatures. The
-        fields of each role are in ZIP 374.
+        A builder makes a partially created transaction (PCZT). A signer on another device adds the signatures.
       </p>
       <div class="notice caution">
         <p class="notice-title">Caution</p>
@@ -70,9 +69,9 @@
       <h2 id="use-cases">Use cases</h2>
       <ul>
         <li>
-          <strong>Server builds, offline device signs.</strong> A treasury server has a viewing key. It builds the
-          transaction and adds the proof. The offline device has the spending key. It reads the PCZT and adds the
-          signature. The device must check the outputs itself. See <a href="reference/#limits">Limits</a>.
+          <strong>Server builds, offline device signs.</strong> A treasury server has a viewing key. The server builds
+          the transaction and adds the proof. A wallet on the offline device has the spending key. The wallet reads the
+          PCZT and adds the signature. The wallet must check the outputs itself. See <a href="reference/#limits">Limits</a>.
         </li>
         <li>
           <strong>App builds, hardware wallet signs.</strong> An app builds the PCZT. The hardware wallet receives it from
