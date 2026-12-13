@@ -12,10 +12,10 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 |---|---|
 | Audience | App builders first. Wallet teams and grant reviewers read the same pages. |
 | Brand | Neutral and community. |
-| Shape | Three sections. Basics: one explanation for each building block, with its use, mechanism, limits and a demo. A topic can also have a how-to in its own folder. Patterns: one page for each pattern, with the problem, use cases, mechanism, cost, spec, demo and a toy example. Wishlist: designs that need new software. Each section has a hub page with its pages in groups by topic. The header has a link to each hub. |
+| Shape | Three sections. Basics: one explanation for each building block, with its use, mechanism, limits and a demo. A topic can also have a how-to in its own folder. Patterns: one page for each pattern, with the problem, use cases, mechanism, cost, spec, demo and a toy example. #151 splits each pattern into one page for each kind. The explanation stays at the URL of the pattern. A tutorial, a how-to and a reference go in subfolders. A pattern gets only the kinds it has content for. The site map shows the split patterns. Wishlist: designs that need new software. Each section has a hub page with its pages in groups by topic. The header has a link to each hub. |
 | Status | Experimental is a tag on a pattern. An experimental pattern stays at its URL in Patterns. The tag is on the hub and on the home page. The warning at the top of the page has the open item. It also has the condition for the removal of the tag. |
 | Examples | Toy examples that are new for the site, for example a timestamp registry or a counter. |
-| Demos | One in-browser demo for each Basics explanation and pattern page. A how-to can use a local tool. A wishlist page has no demo. |
+| Demos | One in-browser demo for each Basics topic and each pattern. When a topic has a tutorial, its demo is in the tutorial. A how-to can use a local tool. A wishlist page has no demo. |
 | Specs | A spec page shows a ZIP draft after its review. When a `zcash/zips` PR exists, the page links to it. |
 | Stack | Plain HTML, one CSS file and vanilla JS modules. Math is in Unicode and code blocks. |
 | Demo build | A Rust crate in `demo/`. GitHub Actions builds the WASM and puts it next to the HTML. |
@@ -36,8 +36,13 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 /basics/transaction-ids/          Transaction IDs: txids and proofs of inclusion
 /basics/transaction-ids/how-to/   Check a transaction parser for NU8
 /patterns/                        Patterns hub: Records, Payments and orders, Login and roles, Transaction shape, Status
-/patterns/bound-notes/            Bound notes
-/patterns/polite-actions/         Polite actions
+/patterns/bound-notes/            Bound notes: explanation
+/patterns/bound-notes/tutorial/   Make a timestamp registry: the demo as steps
+/patterns/bound-notes/how-to/     Calculate the rseed of a bound note
+/patterns/bound-notes/reference/  Encoding, cost and spec
+/patterns/polite-actions/         Polite actions: explanation
+/patterns/polite-actions/tutorial/  Compare the scan cost of two app designs
+/patterns/polite-actions/reference/  Action size, calculator, cost and spec
 /patterns/wallet-native-orders/   Wallet-native orders
 /patterns/action-pairing/         Canonical action pairing
 /patterns/threshold-keys/         Threshold keys: FROST n-of-m app roles (experimental)
@@ -65,6 +70,7 @@ basics/index.html   patterns/index.html   wishlist/index.html   (hubs)
 basics/<name>/index.html
 basics/<name>/how-to/index.html  (optional how-to)
 patterns/<name>/index.html
+patterns/<name>/<kind>/index.html  (tutorial, how-to or reference, #151)
 wishlist/<name>/index.html
 styles/main.css
 scripts/            site JS modules, demo loaders
@@ -80,6 +86,7 @@ tools/              checks and generators that CI runs
 3. Run `tools/og_cards.py` one time. It makes the social card of the page in `images/og/`.
 4. For an experimental pattern, put the Experimental tag on the home page and on the hub. In the warning at the top of the page, write the open item. Then write the condition for the removal of the tag.
 5. If you add a top-level folder, add it to the `cp` line in `.github/workflows/pages.yml`.
+6. For a page in the folder of a topic, add `<meta name="doc-kind">`, the breadcrumbs and the topic tabs. Copy them from a page of Bound notes. Add the tab to each other page of the topic. `tools/check_chrome.py` examines the kind and the tabs.
 
 ## Writing rules
 

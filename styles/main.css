@@ -1930,3 +1930,96 @@ figure.hero-figure svg {
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
 }
+
+/* Topic pages: breadcrumbs, the date of the last check, the result of a step and the next step. */
+nav[aria-label="Breadcrumb"] {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+nav[aria-label="Breadcrumb"] a {
+  color: var(--muted);
+}
+
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--text);
+}
+
+.checked {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.step-result {
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, var(--ok) 7%, var(--bg));
+  border-left: 3px solid var(--ok);
+}
+
+.next-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 150ms;
+}
+
+.next-step:hover {
+  border-color: var(--accent);
+}
+
+.next-step strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.next-step span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.next-step .next-step-label {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.next-step + .pager {
+  margin-top: var(--space-4);
+}
+
+/* Links from a card to the other pages of its topic. They are above the link of the whole card. */
+.pattern-list .more {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+}
+
+.pattern-list .more a {
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.pattern-list .more a::after {
+  content: none;
+}
+
+.pattern-list .more a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The outline is on the small link, so the card has none. */
+.pattern-list li:has(.more a:focus-visible) {
+  outline: none;
+}
