@@ -40,6 +40,7 @@
       </nav>
       <nav class="topic-tabs" aria-label="Offline signing pages">
         <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
         <a href="./" aria-current="page">Reference</a>
       </nav>
       <p class="kicker">Reference</p>
@@ -47,8 +48,8 @@
       <div class="notice caution">
         <p class="notice-title">Caution</p>
         <p>
-          <a href="https://zips.z.cash/zip-0374">ZIP 374</a> is a Draft. Its fields and roles can change. The text
-          is from <a href="https://github.com/zcash/zips/blob/f61eb3e35802dfe8d71f73f20f6b200eb55d5596/zips/zip-0374.md">one commit</a> of the ZIP.
+          <a href="https://zips.z.cash/zip-0374">ZIP 374</a> is a Draft. Its fields and roles can change. The demo
+          uses the text of <a href="https://github.com/zcash/zips/blob/f61eb3e35802dfe8d71f73f20f6b200eb55d5596/zips/zip-0374.md">one commit</a> and the <code>pczt</code> crate, version 0.10.0.
         </p>
       </div>
 
@@ -92,7 +93,8 @@
           <a href="https://zips.z.cash/zip-2009">ZIP 2009</a>.
         </li>
         <li>
-          <strong>Size.</strong> A PCZT with a proof is larger than a PCZT without one.
+          <strong>Size.</strong> The six example files have 4,578 to 4,909 bytes. They have no proof. Thus, a PCZT with
+          a proof is larger.
         </li>
         <li>
           <strong>Time.</strong> Each move of the PCZT between devices is a step for a person.
@@ -106,7 +108,8 @@
           <code>user_address</code> contains the recipient of its output (ZIP 374). The builder gives that address.
         </li>
         <li>
-          <strong>Secrets.</strong> A signer must reject a PCZT that contains <code>dummy_sk</code>.
+          <strong>Secrets.</strong> A signer must reject a PCZT that contains <code>dummy_sk</code>. The demo shows only
+          that such a field is present.
         </li>
         <li>
           <strong>Privacy.</strong> A PCZT contains more data than the final transaction. It can contain addresses,
