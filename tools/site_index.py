@@ -7,7 +7,7 @@ entry is the date of the last commit that changed the page, so the checkout
 needs the full history. The text of llms.txt is the og:title and the
 description of each page. The text of llms-full.txt is the <main> text of each
 page, as markdown. llms-brief.txt is the same text without the sections in
-BRIEF_LEAVES_OUT. The plan page puts llms-brief.txt in the plan prompt, and the
+BRIEF_LEAVES_OUT and without the tutorials and the how-to pages. The plan page puts llms-brief.txt in the plan prompt, and the
 cited pages of llms-full.txt in the check prompt.
 Run: python3 tools/site_index.py <output folder>
 """
@@ -209,12 +209,17 @@ for heading, paths in sections:
 
 
 # scripts/plan.js finds each page by the line "---", a blank line and "Page: <URL>".
-def write_pages(name, intro, leave_out=frozenset()):
+# A page gives its kind in <meta name="doc-kind">. A tutorial and a how-to are steps, so the short file leaves them out.
+def write_pages(name, intro, leave_out=frozenset(), leave_out_kinds=frozenset()):
     text = llms[:3] + ["", intro]
     for path in section_paths:
-        text += ["", "---", "", f"Page: {SITE}{path}", "", main_text((ROOT / path / "index.html").read_text(), leave_out)]
+        page = (ROOT / path / "index.html").read_text()
+        kind = re.search(r'<meta name="doc-kind" content="([^"]*)"', page)
+        if kind and kind.group(1) in leave_out_kinds:
+            continue
+        text += ["", "---", "", f"Page: {SITE}{path}", "", main_text(page, leave_out)]
     (out / name).write_text("\n".join(text) + "\n")
 
 
 write_pages("llms-full.txt", "This file has the full text of each page. A diagram is given as its text description. The demos are left out.")
-write_pages("llms-brief.txt", "This file has a short version of each page: the summary, the problem, the use cases, the costs and the limits. The mechanism, the spec and the demo of each page are in llms-full.txt.", BRIEF_LEAVES_OUT)
+write_pages("llms-brief.txt", "This file has a short version of each page: the summary, the problem, the use cases, the costs and the limits. The mechanism, the spec and the demo of each page are in llms-full.txt. The tutorials and the how-to pages are also in llms-full.txt.", BRIEF_LEAVES_OUT, {"tutorial", "how-to"})

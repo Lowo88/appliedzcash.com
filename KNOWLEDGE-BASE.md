@@ -23,12 +23,12 @@ Many builders use these sites as models. Each row has what the site does well an
 
 A reader comes to learn, to do a task, to find a fact or to understand a design. Each page is for one of these needs.
 
-Now: 2 of the 23 content pages (basics, patterns, wishlist and Plan your app) have one kind. The other pages mix the four kinds.
+Now: Transaction IDs and Bound notes have one page for each kind. Smart contracts and Plan your app also have one kind. The other pages mix the four kinds.
 
 - [ ] Decide #151 (Diátaxis).
-- [ ] Split Bound notes into one page for each kind, as the pilot.
+- [x] Split Bound notes into one page for each kind, as the pilot. (#181)
 - [ ] Write the first tutorial (#149).
-- [ ] Write the first how-to guide.
+- [x] Write the first how-to guide. (#175)
 
 ### 2. One source for each idea
 
@@ -43,7 +43,7 @@ Now: Concepts and Smart contracts are canonical pages. Notes, memos and keys are
 
 A reader can see when a page was checked and with which versions.
 
-Now: Start here has a dated network status list. The Batch payouts wallet table has the wallet versions and the test month. Other pages have no date.
+Now: Start here has a dated network status list. The Batch payouts wallet table has the wallet versions and the test month. The tutorial and the how-to of Bound notes have a "Last checked" date. Other pages have no date.
 
 - [ ] Show a "Last checked" date on each page, with the versions of the software that the page uses.
 - [ ] Add `dateModified` to the JSON-LD of each page.
@@ -63,7 +63,7 @@ Now: each demo runs in the browser on Testnet keys. CI runs the tests of the dem
 
 Each page can be the first page of a reader. The reader can find the next page from it.
 
-Now: the header has a link to each of the three hubs. A pager on each page has links to all pages in the home order. Each hub has groups by topic. `llms.txt` is an index for AI tools. The site has no search.
+Now: the header has a link to each of the three hubs. A pager on each page has links to all pages in the home order. Each hub has groups by topic. `llms.txt` is an index for AI tools. The pages of Transaction IDs and Bound notes have breadcrumbs. The pages of Bound notes have a "Next step" link. The site has no search.
 
 - [ ] Add a search, for example a static index made at build time.
 - [ ] Add breadcrumbs to each page and to its JSON-LD.

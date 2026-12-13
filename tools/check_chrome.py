@@ -3,7 +3,8 @@
 Each page copies the header, the footer and the shared <head> links. This check
 fails when one copy drifts. It also checks that the deploy step copies each
 top-level folder that a page links to, and that the social card of each page
-is a file in the repo. Run: python3 tools/check_chrome.py
+is a file in the repo. It checks the kind and the topic tabs of each page of a
+topic. Run: python3 tools/check_chrome.py
 """
 
 import re
@@ -76,6 +77,23 @@ for page in pages:
     for card in cards:
         if not (ROOT / card).is_file():
             errors.append(f"{page.relative_to(ROOT)}: no file {card}")
+
+# A page of a topic with two or more pages has topic tabs. Such a page gives its kind, and each tab is a page.
+KINDS = {"tutorial", "how-to", "reference", "explanation"}
+for page in pages:
+    text = page.read_text()
+    name = page.relative_to(ROOT)
+    kind = re.search(r'<meta name="doc-kind" content="([^"]*)"', text)
+    tabs = re.search(r'<nav class="topic-tabs".*?</nav>', text, re.S)
+    if kind and kind.group(1) not in KINDS:
+        errors.append(f"{name}: the doc-kind {kind.group(1)} is not one of {', '.join(sorted(KINDS))}")
+    if (tabs or len(name.parts) == 4) and not kind:
+        errors.append(f"{name}: no <meta name=\"doc-kind\">")
+    if len(name.parts) == 4 and not tabs:
+        errors.append(f"{name}: no topic tabs")
+    for href in re.findall(r'href="([^"]*)"', tabs.group(0) if tabs else ""):
+        if not (page.parent / href / "index.html").is_file():
+            errors.append(f"{name}: the tab {href} is not a page")
 
 if errors:
     print("\n".join(errors))
