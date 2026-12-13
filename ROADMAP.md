@@ -64,7 +64,9 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 /patterns/memo-stones/tutorial/   Put a research claim in a record and examine its receipt
 /patterns/memo-stones/how-to/     Check a receipt against a record
 /patterns/memo-stones/reference/  Memo, record, receipt, cost and limits
-/patterns/batch-payouts/          Batch payouts: many payments in one ZIP 321 URI (experimental)
+/patterns/batch-payouts/          Batch payouts: explanation
+/patterns/batch-payouts/tutorial/  Pay a grant round in one transaction
+/patterns/batch-payouts/reference/  URI, cost, wallet support and limits
 /patterns/offline-signing/        Offline signing: many roles work on one PCZT (ZIP 374)
 /specs/<name>/                    ZIP drafts after review, one for each pattern
 /wishlist/                        Wishlist hub: Wallet functions, Protocol changes
