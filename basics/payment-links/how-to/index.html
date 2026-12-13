@@ -59,17 +59,21 @@
 
       <h2 id="write">1. Write the link</h2>
       <p>
-        Put this code in a file with the name <code>payment_link.py</code>. The function refuses an amount with more than
-        8 decimal places and a memo of more than 512 bytes. The address in the last lines is address 0 of the demo shop.
+        Put this code in a file with the name <code>payment_link.py</code>. The function refuses an amount that is not a plain
+        decimal with 8 decimal places or fewer. It also refuses an amount above 21,000,000 ZEC and a memo of more than
+        512 bytes. The demo refuses the same values. The address in the last lines is address 0 of the demo shop.
       </p>
       <pre><code>import base64
+import re
 from decimal import Decimal
 from urllib.parse import quote
 
 def payment_link(address, amount, memo="", label="", message=""):
-    value = Decimal(amount)
-    if value &lt; 0 or value != value.quantize(Decimal("0.00000001")):
+    if not re.fullmatch(r"[0-9]+(\.[0-9]{0,8})?", amount):
         raise ValueError("Use an amount in ZEC with 8 decimal places or fewer.")
+    value = Decimal(amount)
+    if value &gt; 21_000_000:
+        raise ValueError("The amount is more than the supply of ZEC.")
     params = [("amount", format(value.normalize(), "f"))]
     if memo:
         data = memo.encode("utf-8")
