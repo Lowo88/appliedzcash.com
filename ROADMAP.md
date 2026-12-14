@@ -24,7 +24,7 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 ## Site map
 
 ```
-/                                 Home: the basics list, the pattern list, the wishlist
+/                                 Home: four doors to the kind hubs, then the section lists
 /basics/                          Basics hub: Start, Receive payments, Transactions
 /basics/start-here/               Start here: a reading order, the network status and a list of tools
 /basics/smart-contracts/          Smart contracts on Zcash: contract tasks and the Zcash pattern for each
