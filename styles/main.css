@@ -178,9 +178,9 @@ header nav a:hover {
   color: var(--text);
 }
 
-/* On a phone, the bar has the site name and two section links. The home page links to the wishlist. The GitHub link is also in the footer. */
+/* On a phone, the bar has the site name, two section links and the search link. The home page links to the wishlist. The GitHub link is also in the footer. */
 @media (max-width: 32rem) {
-  header nav a[href$="#wishlist"],
+  header nav a[href$="wishlist/"],
   header nav a[href^="https://github.com"] {
     display: none;
   }
@@ -552,6 +552,67 @@ main > ol:not(.bytes) > li:not(:last-child)::after {
 
 .button.secondary:hover {
   background: var(--accent-soft);
+}
+
+/* Home: one door for each kind of page. */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.doors a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: var(--space-3);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 150ms;
+}
+
+.doors a:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.doors svg {
+  margin-bottom: var(--space-2);
+  color: var(--accent);
+}
+
+.doors strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.doors span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.doors em {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-style: normal;
+}
+
+.doors em::after {
+  content: " \2192";
+}
+
+@media (max-width: 32rem) {
+  .doors {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .pattern-list {
@@ -1929,4 +1990,191 @@ figure.hero-figure svg {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
+}
+
+/* Topic pages: breadcrumbs, the date of the last check, the result of a step and the next step. */
+nav[aria-label="Breadcrumb"] {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+nav[aria-label="Breadcrumb"] a {
+  color: var(--muted);
+}
+
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--text);
+}
+
+.checked {
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.step-result {
+  padding: var(--space-2) var(--space-3);
+  background: color-mix(in srgb, var(--ok) 7%, var(--bg));
+  border-left: 3px solid var(--ok);
+}
+
+.next-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: border-color 150ms;
+}
+
+.next-step:hover {
+  border-color: var(--accent);
+}
+
+.next-step strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.next-step span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.next-step .next-step-label {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.next-step + .pager {
+  margin-top: var(--space-4);
+}
+
+/* Links from a card to the other pages of its topic. They are above the link of the whole card. */
+.pattern-list .more {
+  position: relative;
+  z-index: 1;
+  font-size: 0.85rem;
+}
+
+.pattern-list .more a {
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.pattern-list .more a::after {
+  content: none;
+}
+
+.pattern-list .more a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The outline is on the small link, so the card has none. */
+.pattern-list li:has(.more a:focus-visible) {
+  outline: none;
+}
+
+/* Search page. */
+.search-form label {
+  display: block;
+  font-weight: 600;
+}
+
+.search-row {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2);
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.search-row input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-row button,
+.search-filters button {
+  padding: 0 var(--space-3);
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.search-filters button {
+  min-height: 2.25rem;
+  font-size: 0.9rem;
+}
+
+.search-filters button[aria-pressed="true"] {
+  color: var(--surface);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.search-status {
+  color: var(--muted);
+}
+
+.hits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hits li {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hits .hit-place {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hits a {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.hits p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.hits mark {
+  color: inherit;
+  background: var(--accent-soft);
 }

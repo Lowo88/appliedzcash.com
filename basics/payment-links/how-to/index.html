@@ -4,25 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="doc-kind" content="how-to" />
-    <title>How to make a ZIP 321 link for an order | Applied Zcash</title>
-    <meta name="description" content="Make one ZIP 321 link for one shop order. Check the amount and the order id." />
+    <title>How to write a payment link on your server | Applied Zcash</title>
+    <meta name="description" content="Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo." />
     <link rel="canonical" href="https://appliedzcash.com/basics/payment-links/how-to/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Applied Zcash" />
-    <meta property="og:title" content="How to make a ZIP 321 link for an order" />
-    <meta property="og:description" content="Make one ZIP 321 link for one shop order. Check the amount and the order id." />
+    <meta property="og:title" content="How to write a ZIP 321 payment link on your server" />
+    <meta property="og:description" content="Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo." />
     <meta property="og:url" content="https://appliedzcash.com/basics/payment-links/how-to/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content="https://appliedzcash.com/images/og/payment-links-how-to.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="How to make a ZIP 321 link for an order. Applied Zcash." />
-    <meta name="twitter:image:alt" content="How to make a ZIP 321 link for an order. Applied Zcash." />
+    <meta property="og:image:alt" content="Payment links how-to. Applied Zcash." />
+    <meta name="twitter:image:alt" content="Payment links how-to. Applied Zcash." />
     <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to make a ZIP 321 link for an order", "description": "Make one ZIP 321 link for one shop order. Check the amount and the order id.", "url": "https://appliedzcash.com/basics/payment-links/how-to/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/payment-links-how-to.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to write a payment link on your server", "description": "Write a ZIP 321 payment link with the Python standard library. Write the amount as decimal text, the memo in base64url and the label with percent escapes. Check the link against the demo.", "url": "https://appliedzcash.com/basics/payment-links/how-to/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/payment-links-how-to.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basics", "item": "https://appliedzcash.com/basics/"}, {"@type": "ListItem", "position": 2, "name": "Payment links", "item": "https://appliedzcash.com/basics/payment-links/"}, {"@type": "ListItem", "position": 3, "name": "How-to", "item": "https://appliedzcash.com/basics/payment-links/how-to/"}]}</script>
     <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../../../styles/main.css" />
@@ -40,81 +40,104 @@
       </nav>
       <nav class="topic-tabs" aria-label="Payment links pages">
         <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
         <a href="./" aria-current="page">How-to</a>
+        <a href="../reference/">Reference</a>
       </nav>
       <p class="kicker">How-to</p>
-      <h1>How to make a ZIP 321 link for an order</h1>
-      <p class="lede">Make one ZIP 321 link for one shop order. Then check the amount and the order id.</p>
+      <h1>How to write a payment link on your server</h1>
+      <p class="checked">Last checked: <time datetime="2026-12-13">13 December 2026</time>, with Python 3.13.</p>
+      <p class="lede">Write a ZIP 321 payment link with the Python standard library. Then check it against the demo.</p>
 
       <h2 id="requirements">What you need</h2>
       <ul>
-        <li>Python 3.</li>
-        <li>One shielded unified address for this order. Make the address on <a href="../../address-per-customer/">Address per customer</a>.</li>
-        <li>The amount is in ZEC, with 8 decimal places or fewer.</li>
-        <li>The order id is one line of printable ASCII. The order id has 512 bytes or fewer.</li>
+        <li>Python 3. The code uses only the standard library.</li>
+        <li>A shielded address for the order. See <a href="../../address-per-customer/">Address per customer</a>.</li>
+        <li>The amount in ZEC and the order number.</li>
       </ul>
-      <p>The parts of the link are on <a href="../">Payment links</a>.</p>
+      <p>The format of each parameter is in the <a href="../reference/#format">reference</a>.</p>
 
       <h2 id="write">1. Write the link</h2>
-      <p>Put this program in a file with the name <code>order_link.py</code>.</p>
-      <p>Put the unified address of the order in place of the sample address.</p>
-import base64
+      <p>
+        Put this code in a file with the name <code>payment_link.py</code>. The function refuses an amount that is not a plain
+        decimal with 8 decimal places or fewer. It also refuses an amount of zero, an amount above 21,000,000 ZEC and a
+        memo of more than 512 bytes. The demo refuses the same values. The address in the last lines is address 0 of the demo shop.
+      </p>
+      <pre><code>import base64
 import re
 from decimal import Decimal
+from urllib.parse import quote
 
-address = "PASTE_UNIFIED_ADDRESS"
-amount = "0.25"
-order_id = "Order 1042"
+def payment_link(address, amount, memo="", label="", message=""):
+    if not re.fullmatch(r"[0-9]+(\.[0-9]{0,8})?", amount):
+        raise ValueError("Use an amount in ZEC with 8 decimal places or fewer.")
+    value = Decimal(amount)
+    if value &lt;= 0:
+        raise ValueError("The amount must be more than zero.")
+    if value &gt; 21_000_000:
+        raise ValueError("The amount is more than the supply of ZEC.")
+    params = [("amount", format(value.normalize(), "f"))]
+    if memo:
+        data = memo.encode("utf-8")
+        if len(data) &gt; 512:
+            raise ValueError(f"The memo is {len(data)} bytes. The limit is 512 bytes.")
+        params.append(("memo", base64.urlsafe_b64encode(data).rstrip(b"=").decode()))
+    if label:
+        params.append(("label", quote(label, safe="")))
+    if message:
+        params.append(("message", quote(message, safe="")))
+    return f"zcash:{address}?" + "&amp;".join(f"{k}={v}" for k, v in params)
 
-if (not re.fullmatch(r"[0-9]+(?:\.[0-9]{1,8})?", amount)
-        or Decimal(amount) <= 0
-        or Decimal(amount) > Decimal("21000000")):
-    raise SystemExit("amount must be greater than zero, at most 21000000 ZEC, with 8 decimal places or fewer")
-
-bad = any(ord(c) < 32 or ord(c) > 126 for c in order_id)
-if bad or len(order_id.encode()) > 512:
-    raise SystemExit("order id must be one line of printable ASCII, 512 bytes or fewer")
-
-memo = base64.urlsafe_b64encode(order_id.encode()).decode().rstrip("=")
-print(f"zcash:{address}?amount={amount}&amp;memo={memo}")
-print(memo)</code></pre>
-      <p>On Windows, run:</p>
-      <pre><code>python -B order_link.py</code></pre>
-      <p>On Linux or macOS, run:</p>
-      <pre><code>python3 -B order_link.py</code></pre>
+if __name__ == "__main__":
+    shop = "utest1qzf74qz7g56frxcxlttm475jdqd3wrtzy042kc33myjnhhhzr0mxty70tkzcqfzsfqz0cva4czqy6jz2xvj4y2xjsrwekpg8r5d6xqua"
+    print(payment_link(shop, "0.25", "Order 1042", "Demo shop", "Two coffees"))</code></pre>
+      <p>Run the file:</p>
+      <pre><code>python3 payment_link.py</code></pre>
 
       <h2 id="result">2. Check the result</h2>
-      <p>The program prints two lines. The first line is the URI. The second line is the memo of the order id.</p>
-      <p>For the sample order id, the memo is:</p>
-      <pre><code>T3JkZXIgMTA0Mg</code></pre>
-      <ul>
-        <li>The URI has <code>amount=0.25</code>.</li>
-        <li>The URI has one address.</li>
-        <li>Each parameter name is <code>amount</code> or <code>memo</code>.</li>
-      </ul>
+      <p>The output is one line:</p>
+      <pre><code>zcash:utest1qzf74qz7g56frxcxlttm475jdqd3wrtzy042kc33myjnhhhzr0mxty70tkzcqfzsfqz0cva4czqy6jz2xvj4y2xjsrwekpg8r5d6xqua?amount=0.25&amp;memo=T3JkZXIgMTA0Mg&amp;label=Demo%20shop&amp;message=Two%20coffees</code></pre>
       <p>
-        This program writes one payment. A URI with more than one payment has an index on a parameter name.
-        See <a href="../../../patterns/batch-payouts/">Batch payouts</a>.
+        Open the demo in the <a href="../tutorial/">tutorial</a>. With its first values, the demo shows the same URI.
+      </p>
+      <p>
+        This code writes one payment. A URI with more than one payment has an index on each parameter name. See
+        <a href="../../../patterns/batch-payouts/">Batch payouts</a>.
       </p>
 
-      <h2 id="demo">3. Compare the link with the demo</h2>
-      <p>Open the <a href="../#demo">Payment links</a> demo. The sample amount and the sample memo are the values in the demo.</p>
-      <p>Clear the label and the message. Type the order id in the memo field.</p>
-      <p>The memo value in the demo URI is the second line. The amount in the demo URI is <code>0.25</code>.</p>
-      <p>The order of the query parameters can differ.</p>
+      <h2 id="escapes">3. Check a label with symbols</h2>
+      <p>Change the label in the last line to <code>"Demo shop &amp; café"</code> and run the file again.</p>
+      <p class="step-result">
+        <strong>Result:</strong> The label in the URI is <code>Demo%20shop%20%26%20caf%C3%A9</code>. The demo shows the
+        same label for the same text.
+      </p>
 
       <h2 id="wallet">4. Open the link in a wallet</h2>
-      <p>Put a real unified address in the program before this step. Open the URI in a wallet on the same network as the address.</p>
-      <p>The wallet shows one payment with that address, that amount and that memo.</p>
+      <p>
+        Put a real unified address in the last lines before this step. Open the URI in a wallet on the same network as
+        the address.
+      </p>
+      <p class="step-result">
+        <strong>Result:</strong> The wallet shows one payment with that address, that amount and that memo. The user
+        approves the payment.
+      </p>
       <p>
         The <a href="https://github.com/LEONINE-DAO/Nozy-wallet/blob/desktop-v1.0.0-beta.10/desktop-client/src/lib/zip321.ts#L127-L130">NozyWallet desktop app 1.0.0-beta.10</a>
-        loads this URI into the send screen.
-        The user approves the payment.
-        The <a href="https://github.com/LEONINE-DAO/Nozy-wallet/blob/extension-v2.0.4/browser-extension/wasm-core/popup/src/lib/zip321.ts#L127-L130">browser extension 2.0.4</a>
-        loads the URI the same way.
-        Both refuse a parameter name with an index.
+        and the <a href="https://github.com/LEONINE-DAO/Nozy-wallet/blob/extension-v2.0.4/browser-extension/wasm-core/popup/src/lib/zip321.ts#L127-L130">browser extension 2.0.4</a>
+        load this URI into the send screen. Both refuse a parameter name with an index.
       </p>
-      <p>The next task is on <a href="../../shop-payment/">Take a payment in a shop</a>.</p>
+
+      <h2 id="show">5. Show the link</h2>
+      <p>
+        Put the URI in an <code>a</code> element and in a QR code on the checkout page. Show it only on pages that you
+        control. Then find the payment with the viewing key of the shop: see
+        <a href="../../watch-only-keys/">Watch-only keys</a>.
+      </p>
+      <a class="next-step" href="../reference/">
+        <span class="next-step-label">Next step: Reference</span>
+        <strong>Payment links reference</strong>
+        <span>The URI format, many payments and the limits.</span>
+      </a>
       <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/basics/payment-links/how-to/index.html">Change this page on GitHub</a></p>
     </main>
     <footer>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="doc-kind" content="how-to" />
+    <title>How to calculate the rseed of a bound note | Applied Zcash</title>
+    <meta name="description" content="Calculate the rseed of a bound note with the Python standard library. Check the result against the test vector and the demo." />
+    <link rel="canonical" href="https://appliedzcash.com/patterns/bound-notes/how-to/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Applied Zcash" />
+    <meta property="og:title" content="How to calculate the rseed of a bound note" />
+    <meta property="og:description" content="Calculate the rseed of a bound note with the Python standard library. Check the result against the test vector and the demo." />
+    <meta property="og:url" content="https://appliedzcash.com/patterns/bound-notes/how-to/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://appliedzcash.com/images/og/bound-notes-how-to.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="How to calculate the rseed of a bound note. Applied Zcash." />
+    <meta name="twitter:image:alt" content="How to calculate the rseed of a bound note. Applied Zcash." />
+    <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="../../../images/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to calculate the rseed of a bound note", "description": "Calculate the rseed of a bound note with the Python standard library. Check the result against the test vector and the demo.", "url": "https://appliedzcash.com/patterns/bound-notes/how-to/", "inLanguage": "en", "about": {"@type": "Thing", "name": "Zcash", "sameAs": "https://en.wikipedia.org/wiki/Zcash"}, "isPartOf": {"@type": "WebSite", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "image": "https://appliedzcash.com/images/og/bound-notes-how-to.png", "author": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/"}, "publisher": {"@type": "Organization", "name": "Applied Zcash", "url": "https://appliedzcash.com/", "logo": "https://appliedzcash.com/images/apple-touch-icon.png", "sameAs": ["https://github.com/appliedzcash"]}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "dateModified": "2026-12-13"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Patterns", "item": "https://appliedzcash.com/patterns/"}, {"@type": "ListItem", "position": 2, "name": "Bound notes", "item": "https://appliedzcash.com/patterns/bound-notes/"}, {"@type": "ListItem", "position": 3, "name": "How-to", "item": "https://appliedzcash.com/patterns/bound-notes/how-to/"}]}</script>
+    <link rel="preload" href="../../../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles/main.css" />
+    <script type="module" src="../../../scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Go to the content</a>
+    <header>
+      <a class="site-name" href="../../../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75" /><circle cx="15.25" cy="15.25" r="2.75" /></svg>Applied Zcash</a>
+      <nav><a href="../../../basics/">Basics</a> <a href="../../../patterns/">Patterns</a> <a href="../../../wishlist/">Wishlist</a> <a href="https://github.com/appliedzcash/appliedzcash.com">GitHub</a></nav>
+    </header>
+    <main id="main">
+      <nav aria-label="Breadcrumb">
+        <a href="../../">Patterns</a> / <a href="../">Bound notes</a> / <span aria-current="page">How-to</span>
+      </nav>
+      <nav class="topic-tabs" aria-label="Bound notes pages">
+        <a href="../">Explanation</a>
+        <a href="../tutorial/">Tutorial</a>
+        <a href="./" aria-current="page">How-to</a>
+        <a href="../reference/">Reference</a>
+      </nav>
+      <p class="kicker">How-to</p>
+      <h1>How to calculate the rseed of a bound note</h1>
+      <p class="checked">Last checked: <time datetime="2026-12-13">13 December 2026</time>, with Python 3.13.</p>
+      <p class="lede">Calculate the <code>rseed</code> of a record with the Python standard library. Then check it against the demo.</p>
+
+      <h2 id="requirements">What you need</h2>
+      <ul>
+        <li>Python 3.6 or later.</li>
+        <li>The binding domain <code>D</code> of the app. <code>D</code> is 16 bytes.</li>
+        <li>The kind and the fields of the record.</li>
+        <li><code>prev</code>: the <code>cmx</code> of the predecessor, or 32 zero bytes for the genesis note.</li>
+      </ul>
+      <p>The format of each part is in the <a href="../reference/#encoding">reference</a>.</p>
+
+      <h2 id="calculate">1. Calculate the rseed</h2>
+      <p>Put this code in a file with the name <code>rseed.py</code>. <code>D</code> is the BLAKE2b personalization.</p>
+      <pre><code>from hashlib import blake2b
+
+def bind_rseed(domain, kind, fields, prev):
+    record = bytes([kind]) + len(fields).to_bytes(8, "little") + fields + prev
+    return blake2b(record, digest_size=32, person=domain).digest()
+
+rseed = bind_rseed(b"TimeStamp_v1____", 1, b"abc", bytes(32))
+print(rseed.hex())</code></pre>
+      <p>Run the file:</p>
+      <pre><code>python3 rseed.py</code></pre>
+
+      <h2 id="result">2. Check the result</h2>
+      <p>The output is the test vector of the demo crate:</p>
+      <pre><code>d2f399f655fe3681d102710498fda085bd3b00b7a1cccd69e191cc3c0fc79f03</code></pre>
+      <p>
+        The same value is in the test <code>rseed_matches_reference_vector</code> in
+        <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/demo/src/bound_notes.rs"><code>demo/src/bound_notes.rs</code></a>.
+      </p>
+
+      <h2 id="demo">3. Check a stamp of the demo</h2>
+      <p>
+        In the timestamp registry, the fields are a hash of the document. Add these lines to <code>rseed.py</code> and
+        run the file again:
+      </p>
+      <pre><code>document = b"Minutes of the first meeting"
+fields = blake2b(document, digest_size=32, person=b"TimeStamp_doc_v1").digest()
+print(bind_rseed(b"TimeStamp_v1____", 1, fields, bytes(32)).hex())</code></pre>
+      <p>The second line of the output is:</p>
+      <pre><code>3108a1a9f2a2b4a373dc422e0e3030e3b29e6513bf872ac5a8f0d1b9cb7384f1</code></pre>
+      <p>
+        Open the demo in the <a href="../tutorial/">tutorial</a>. With an empty chain, <strong>Next stamp</strong>
+        shows the same <code>rseed</code>.
+      </p>
+
+      <h2 id="builder">4. Give the rseed to a builder</h2>
+      <p>
+        The transaction builder must accept an <code>rseed</code> from its caller. The builders that accept one are in
+        <a href="../reference/#cost">Cost</a> in the reference.
+      </p>
+      <a class="next-step" href="../reference/">
+        <span class="next-step-label">Next step: Reference</span>
+        <strong>Bound notes reference</strong>
+        <span>The encoding, the cost and the status of the spec.</span>
+      </a>
+      <p class="edit"><a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/patterns/bound-notes/how-to/index.html">Change this page on GitHub</a></p>
+    </main>
+    <footer>
+      <p>
+        Applied Zcash is a community site. Anyone can propose a pattern. The
+        <a href="https://github.com/appliedzcash/appliedzcash.com">source</a> is on GitHub.
+      </p>
+      <p class="licenses">
+        Text: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE-CC0">CC0 1.0</a>. Code: <a href="https://github.com/appliedzcash/appliedzcash.com/blob/main/LICENSE">0BSD</a>. The demos include
+        crates under their own licenses: <a href="../../../wasm/notices.html">notices</a>.
+      </p>
+    </footer>
+  </body>
+</html>
