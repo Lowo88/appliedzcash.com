@@ -26,7 +26,7 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 ```
 /                                 Home: four doors to the kind hubs, then the section lists
 /basics/                          Basics hub: Start, Receive payments, Transactions
-/basics/start-here/               Start here: a reading order, the network status and a list of tools
+/basics/start-here/               Start here: the first tutorial, a payment in a demo shop (#149)
 /basics/smart-contracts/          Smart contracts on Zcash: contract tasks and the Zcash pattern for each
 /basics/concepts/                 Concepts: notes, pools, actions, memos, keys, addresses
 /basics/shop-payment/             Shop payments: explanation
@@ -87,12 +87,14 @@ Zcash has no smart contracts. An app can bind data and rules to shielded notes. 
 /wishlist/presigned-transactions/reference/  Necessary changes and parts of a spec
 /wishlist/spending-conditions/    Wishlist page 4: shielded spending conditions
 /wishlist/payment-disclosure/     Wishlist page 5: prove a payment to a third party
-/reference/                       Reference hub: Terms, then every reference page of a topic (tools/kind_hubs.py)
+/reference/                       Reference hub: Terms, Build, then every reference page of a topic (tools/kind_hubs.py)
 /tutorials/                       Kind hub: every tutorial (tools/kind_hubs.py)
 /how-to/                          Kind hub: every how-to guide (tools/kind_hubs.py)
 /explanation/                     Kind hub: every explanation (tools/kind_hubs.py)
 /search/                          Search: each section of each page, from search.json (tools/site_index.py)
 /reference/glossary/              Glossary: the terms of the site, from Concepts
+/reference/tools/                 Developer tools: nodes, wallets, libraries, faucet (from Start here)
+/reference/network-status/        Network status: pools, upgrades and node software, with dates (from Start here)
 /plan/                            Plan your app: a plan prompt with llms-brief.txt, then a check prompt with the cited pages of llms-full.txt
 /llms.txt   /llms-brief.txt   /llms-full.txt   Machine indexes: page summaries, short pages, full pages
 ```
